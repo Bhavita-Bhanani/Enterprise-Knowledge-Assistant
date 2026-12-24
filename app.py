@@ -60,21 +60,150 @@ st.markdown(
     :root {
         --bg-page: #F7F7F8;
         --bg-card: #FFFFFF;
+        --bg-subtle: #F4F4F5;
         --border-subtle: #E4E4E7;
+        --border-input: #D4D4D8;
         --text-primary: #18181B;
         --text-secondary: #52525B;
         --text-muted: #71717A;
         --accent: #3F3F46;
     }
 
-    .stApp {
-        background-color: var(--bg-page);
-        color: var(--text-primary);
+    /* Force consistent light neutral theme regardless of browser dark mode */
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    header[data-testid="stHeader"],
+    [data-testid="stBottom"],
+    [data-testid="stBottom"] > div {
+        background-color: var(--bg-page) !important;
+        color: var(--text-primary) !important;
     }
 
-    section[data-testid="stSidebar"] {
-        background-color: #FFFFFF;
+    section[data-testid="stSidebar"],
+    section[data-testid="stSidebar"] > div {
+        background-color: var(--bg-card) !important;
         border-right: 1px solid var(--border-subtle);
+        color: var(--text-primary) !important;
+    }
+
+    /* Headings, labels, paragraphs, markdown, and help icons */
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] div[data-testid="stWidgetLabel"] p,
+    [data-testid="stMain"] h1,
+    [data-testid="stMain"] h2,
+    [data-testid="stMain"] h3,
+    [data-testid="stMain"] p,
+    [data-testid="stMain"] label {
+        color: var(--text-primary) !important;
+    }
+
+    /* Help (?) tooltip icons */
+    [data-testid="stTooltipIcon"] svg,
+    section[data-testid="stSidebar"] [data-testid="stTooltipIcon"] {
+        color: var(--text-muted) !important;
+        fill: var(--text-muted) !important;
+    }
+
+    /* Text inputs, password inputs & selectboxes */
+    [data-testid="stTextInput"] input,
+    [data-testid="stTextInput"] > div > div,
+    [data-baseweb="input"],
+    [data-baseweb="input"] input,
+    [data-baseweb="select"] > div {
+        background-color: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+        border-color: var(--border-input) !important;
+    }
+
+    [data-baseweb="select"] span,
+    [data-baseweb="select"] svg,
+    [data-testid="stTextInput"] button svg {
+        color: var(--text-primary) !important;
+        fill: var(--text-primary) !important;
+    }
+
+    /* Dropdown popover menu */
+    ul[role="listbox"],
+    ul[role="listbox"] li,
+    div[data-baseweb="popover"] > div {
+        background-color: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+    }
+    ul[role="listbox"] li:hover {
+        background-color: var(--bg-subtle) !important;
+    }
+
+    /* File uploader */
+    [data-testid="stFileUploader"] section,
+    [data-testid="stFileUploaderDropzone"] {
+        background-color: var(--bg-subtle) !important;
+        border: 1px dashed var(--border-input) !important;
+        color: var(--text-primary) !important;
+    }
+    [data-testid="stFileUploaderDropzone"] small,
+    [data-testid="stFileUploaderDropzone"] span,
+    [data-testid="stFileUploaderDropzone"] div {
+        color: var(--text-secondary) !important;
+    }
+    [data-testid="stFileUploaderDropzone"] button {
+        background-color: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-input) !important;
+    }
+
+    /* Secondary buttons (e.g. Clear) */
+    button[kind="secondary"] {
+        background-color: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-input) !important;
+    }
+    button[kind="secondary"]:hover {
+        background-color: var(--bg-subtle) !important;
+    }
+
+    /* Chat input bar */
+    [data-testid="stChatInput"] {
+        background-color: var(--bg-card) !important;
+        border: 1px solid var(--border-input) !important;
+        border-radius: 10px !important;
+    }
+    [data-testid="stChatInput"] textarea {
+        background-color: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+    }
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: var(--text-muted) !important;
+    }
+    [data-testid="stChatInput"] button {
+        background-color: var(--bg-subtle) !important;
+        color: var(--text-primary) !important;
+    }
+
+    /* Chat messages & expanders */
+    [data-testid="stChatMessage"] {
+        background-color: var(--bg-card) !important;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+    }
+    [data-testid="stExpander"] details {
+        background-color: var(--bg-card) !important;
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: 8px;
+    }
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpander"] summary span {
+        color: var(--text-primary) !important;
+    }
+
+    /* Dividers */
+    hr {
+        border-color: var(--border-subtle) !important;
     }
 
     .app-header {
@@ -85,21 +214,21 @@ st.markdown(
     .app-header h1 {
         font-size: 1.6rem;
         font-weight: 600;
-        color: var(--text-primary);
+        color: var(--text-primary) !important;
         margin: 0;
         letter-spacing: -0.02em;
     }
     .app-header p {
         font-size: 0.92rem;
-        color: var(--text-secondary);
+        color: var(--text-secondary) !important;
         margin: 0.35rem 0 0 0;
     }
 
     .meta-chip {
         display: inline-block;
-        background-color: #F4F4F5;
+        background-color: var(--bg-subtle);
         border: 1px solid var(--border-subtle);
-        color: var(--text-secondary);
+        color: var(--text-secondary) !important;
         border-radius: 6px;
         padding: 0.15rem 0.5rem;
         font-size: 0.78rem;
@@ -117,18 +246,29 @@ st.markdown(
         padding: 0.75rem 0.9rem;
         font-size: 0.88rem;
         line-height: 1.5;
-        color: #27272A;
+        color: #27272A !important;
         white-space: pre-wrap;
     }
 
     .status-card {
-        background-color: #F4F4F5;
+        background-color: var(--bg-subtle);
         border: 1px solid var(--border-subtle);
         border-radius: 8px;
         padding: 0.65rem 0.8rem;
         font-size: 0.82rem;
-        color: var(--text-secondary);
+        color: var(--text-secondary) !important;
         margin-top: 0.5rem;
+    }
+    .status-card strong {
+        color: var(--text-primary) !important;
+    }
+    .status-card code {
+        background-color: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-subtle);
+        border-radius: 4px;
+        padding: 0.1rem 0.35rem;
+        font-size: 0.78rem;
     }
     </style>
     """,
